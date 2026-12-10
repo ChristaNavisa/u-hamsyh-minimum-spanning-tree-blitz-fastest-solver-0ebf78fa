@@ -11,7 +11,8 @@ Entry for [Minimum Spanning Tree Blitz: Fastest Solver Wins](https://make.fun/co
 the graph is disconnected — to `/output/<id>.out`.
 
 Solver: Kruskal with exact Python integers (full precision past 2^63, no floats),
-C-level `map(int, data.split())` parsing, tuple sort `(w, u, v)` in C, and an
-iterative union-find with path-halving and union by size, fully inlined in the
-main loop with an early exit once `n - 1` edges are taken. Python 3.13, standard
+C-level `map(int, data.split())` parsing, edges packed into single ints
+`(w << 32) | (u << 16) | v` and sorted as ints in C, and an iterative
+union-find with path-halving and union by size, fully inlined in the main
+loop with an early exit once `n - 1` edges are taken. Python 3.13, standard
 library only.
